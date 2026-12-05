@@ -11,7 +11,7 @@ const NAV_LINKS = [
 const PROFILES = [
   { src: '/media/first-picture.jpeg', label: '1st pic together' },
   { src: '/media/6Months.jpeg', label: '6 Months' },
-  { src: '/media/12-months.jpeg', label: '12 Months' },
+  { src: '/media/12-months.jpeg', label: 'Proposal Day' },
   { src: '/media/18-months.jpeg', label: '18 Months' },
 ]
 
