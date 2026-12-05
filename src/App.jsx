@@ -9,10 +9,10 @@ const NAV_LINKS = [
 ]
 
 const PROFILES = [
-  { src: '/media/profile-1m.jpg', label: '1 month' },
-  { src: '/media/profile-3m.jpg', label: '3 months' },
-  { src: '/media/profile-5m.jpg', label: '5 months' },
-  { src: '/media/profile-8m.jpg', label: '8 months' },
+  { src: '/media/first-picture.jpeg', label: '1st pic together' },
+  { src: '/media/6Months.jpeg', label: '6 Months' },
+  { src: '/media/12-months.jpeg', label: '12 Months' },
+  { src: '/media/18-months.jpeg', label: '18 Months' },
 ]
 
 const BROWSE_TABS = [
@@ -25,38 +25,40 @@ const BROWSE_TABS = [
 ]
 
 const POPULAR_IMAGES = [
-  '/media/popular-1.jpg',
-  '/media/popular-2.jpg',
-  '/media/popular-3.jpg',
-  '/media/popular-4.jpg',
+  '/media/popular-1.jpeg',
+  '/media/popular-2.jpeg',
+  '/media/popular-3.jpeg',
+  '/media/popular-4.jpeg',
 ]
 
-const RECENT_IMAGES = [
-  '/media/recent-1.jpg',
-  '/media/recent-2.jpg',
-  '/media/recent-3.jpg',
+const RECENT_VIDEOS = [
+  '/media/recent-1.mp4',
+  '/media/recent-2.mp4',
 ]
 
 const CREDITS_LIST = [
   { role: 'Starring', name: <>Manohar<br />Medhavi</> },
-  { role: 'Written by', name: 'God' },
-  { role: 'Produced by', name: 'Fate & destiny' },
-  { role: 'Directed by', name: 'Getting blocked & support' },
-  { role: 'Photography', name: 'Our camera roll' },
-  { role: 'Location', name: 'Nagpada' },
+  { role: 'Written by', name: 'God for a beautiful soul' },
+  { role: 'Produced by', name: 'Fate,Destiny & a liitle bit of luck' },
+  { role: 'Directed by', name: 'Butterfly, Blushes & Spark for each other' },
+  { role: 'Cinematography', name: 'Our Camera Roll & Random Selfies' },
+  { role: 'Filmet at', name: 'Goregaon & Vasai - Where Our Story Unfolds' },
   { role: 'Chief editor', name: 'Our favorite memories' },
-  { role: 'Soundtrack', name: 'Melodies of us' },
-  { role: 'Executive producers', name: 'Shared future plans' },
-  { role: 'Technical advisor', name: 'Honest communication' },
-  { role: 'Catering by', name: 'Sarvi’s Keema' },
-  { role: 'Stunt coordinators', name: 'Arguments & fights' },
-  { role: 'Time management', name: '“Five more minutes”' },
-  { role: 'Wardrobe designer', name: 'H&M' },
-  { role: 'Chief motivator', name: 'Family & friends' },
-  { role: 'VFX & graphics', name: 'Our everyday magic' },
-  { role: 'Special thanks', name: 'The entire universe' },
-  { role: 'Delivered by', name: 'Mom & Dad, to create you' },
-  { role: 'Made by', name: 'Your creative BF' },
+  { role: 'Soundtrack', name: 'Melodies, Laughter & Our Favourite Songs' },
+  { role: 'Executive producers', name: 'Dreams & Our Shared Future Plans' },
+  { role: 'Technical advisor', name: 'Trust, Faith, Patience & Understanding' },
+  { role: 'Special Appearance by', name: 'Our future kids' },
+  { role: 'Action & Stunt coordinators', name: 'Our cute fights & Bouncing back stronger' },
+  { role: 'Time management', name: 'She: "Mala ghari nay jayacha bro” Me:"Mag lagna kar" ' },
+  { role: 'Wardrobe designer', name: 'Each others fashion opinion' },
+  { role: 'Chief motivator', name: 'Friends & Each Other' },
+  { role: 'Visual Effects', name: 'A Little Magic & A Lot of Love' },
+  { role: 'Script Supervisor', name: 'Our Never-Ending Conversation' },
+  { role: 'Special thanks', name: 'The entire universe for bringing us together' },
+  { role: 'Created by', name: 'Your Mom & Dad for Mana' },
+  { role: 'Creative Direction', name: 'Your creative boyfriend' },
+  { role: 'Dedicated to', name: 'The girl who makes every ordinary day special' },
+  { role: 'Made with love', name: 'Every little efforts for your smile and happiness' },
 ]
 
 export default function App() {
@@ -66,24 +68,20 @@ export default function App() {
   const [mainPlaying, setMainPlaying] = useState(false)
   const [mainMuted, setMainMuted] = useState(false)
   const [mainProgress, setMainProgress] = useState(0)
-  const [creditsMuted, setCreditsMuted] = useState(true)
+  const [creditsFinished, setCreditsFinished] = useState(false)
+  const [giftPhase, setGiftPhase] = useState('closed')
 
   const heroVideoRef = useRef(null)
   const mainVideoRef = useRef(null)
-  const creditsVideoRef = useRef(null)
   const creditsSectionRef = useRef(null)
   const creditsRollBoxRef = useRef(null)
   const cardRefs = useRef([])
+  const giftTimerRef = useRef(null)
 
   const muteHero = useCallback(() => {
     const hv = heroVideoRef.current
     if (hv) hv.muted = true
     setHeroMuted(true)
-  }, [])
-
-  const syncCreditsMute = useCallback(() => {
-    const cv = creditsVideoRef.current
-    if (cv) setCreditsMuted(cv.muted)
   }, [])
 
   const startCreditsAnimation = useCallback(() => {
@@ -93,22 +91,6 @@ export default function App() {
     void cr.offsetWidth
     cr.classList.add('run')
   }, [])
-
-  const startCreditsPlayback = useCallback(() => {
-    const mv = mainVideoRef.current
-    const cv = creditsVideoRef.current
-    if (mv) mv.pause()
-    muteHero()
-    if (!cv) return
-    cv.muted = false
-    cv.play()
-      .then(syncCreditsMute)
-      .catch(() => {
-        cv.muted = true
-        cv.play().catch(() => {})
-        syncCreditsMute()
-      })
-  }, [muteHero, syncCreditsMute])
 
   useEffect(() => {
     const cardObserver = new IntersectionObserver(
@@ -152,6 +134,8 @@ export default function App() {
     const rollObserver = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting && crSection && !crSection.classList.contains('run')) {
+          if (mv) mv.pause()
+          muteHero()
           startCreditsAnimation()
         }
       },
@@ -159,38 +143,25 @@ export default function App() {
     )
     if (crBox) rollObserver.observe(crBox)
 
-    const cv = creditsVideoRef.current
-    const creditsVideoObserver = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          startCreditsPlayback()
-        } else if (cv) {
-          cv.pause()
-        }
-      },
-      { threshold: 0.35 }
-    )
-    if (cv) creditsVideoObserver.observe(cv)
-
     return () => {
       cardObserver.disconnect()
       mainObserver.disconnect()
       heroObserver.disconnect()
       rollObserver.disconnect()
-      creditsVideoObserver.disconnect()
+      if (giftTimerRef.current) {
+        window.clearTimeout(giftTimerRef.current)
+      }
     }
-  }, [muteHero, startCreditsAnimation, startCreditsPlayback])
+  }, [muteHero, startCreditsAnimation])
 
   const handleHeroSoundToggle = () => {
     const hv = heroVideoRef.current
     const mv = mainVideoRef.current
-    const cv = creditsVideoRef.current
     if (!hv) return
     hv.muted = !hv.muted
     if (!hv.muted) {
       hv.play().catch(() => {})
       if (mv) mv.pause()
-      if (cv) cv.pause()
     }
     setHeroMuted(hv.muted)
   }
@@ -229,23 +200,32 @@ export default function App() {
     mv.currentTime = ((e.clientX - rect.left) / rect.width) * (mv.duration || 0)
   }
 
-  const handleCreditsSoundToggle = () => {
-    const cv = creditsVideoRef.current
-    if (!cv) return
-    if (cv.paused || cv.muted) {
-      cv.muted = false
-      cv.play().catch(() => {})
-    } else {
-      cv.muted = true
+  const handleReplayCredits = () => {
+    if (giftTimerRef.current) {
+      window.clearTimeout(giftTimerRef.current)
+      giftTimerRef.current = null
     }
-    syncCreditsMute()
+    setCreditsFinished(false)
+    setGiftPhase('closed')
+    startCreditsAnimation()
   }
 
-  const handleReplayCredits = () => {
-    startCreditsAnimation()
-    const cv = creditsVideoRef.current
-    if (cv) cv.currentTime = 0
-    startCreditsPlayback()
+  const handleOpenGift = () => {
+    if (giftPhase !== 'closed') return
+    setGiftPhase('opening')
+
+    giftTimerRef.current = window.setTimeout(() => {
+      setGiftPhase('playing')
+    }, 650)
+  }
+
+  const handleCloseGiftOverlay = () => {
+    if (giftTimerRef.current) {
+      window.clearTimeout(giftTimerRef.current)
+      giftTimerRef.current = null
+    }
+    setCreditsFinished(false)
+    setGiftPhase('closed')
   }
 
   const scrollToSection = (id) => {
@@ -339,7 +319,7 @@ export default function App() {
             loop
             autoPlay
             playsInline
-            src="/media/hero.mp4"
+            src="/media/recent-3.mp4"  
           />
           <button id="hs" aria-label="Sound" onClick={handleHeroSoundToggle}>
             {heroMuted ? '\u{1F507} Tap for sound' : '\u{1F50A} Sound on'}
@@ -378,17 +358,34 @@ export default function App() {
         </div>
 
         <h2 className="sub">Recently Watched</h2>
-        {RECENT_IMAGES.map((src, idx) => (
+        {RECENT_VIDEOS.map((src, idx) => (
           <div
             key={src}
-            className="card"
+            className="card recent-video-card"
             ref={(el) => {
               cardRefs.current[idx] = el
             }}
           >
-            <img alt="" src={src} />
+            <video
+              muted
+              autoPlay
+              loop
+              playsInline
+              preload="metadata"
+              src={src}
+            />
           </div>
         ))}
+
+        <h2 className="sub">Us with future ones</h2>
+        <div
+          className="card future-card"
+          ref={(el) => {
+            cardRefs.current[RECENT_VIDEOS.length] = el
+          }}
+        >
+          <img alt="Us with future ones" src="/media/future-kids.jpeg" />
+        </div>
       </section>
 
       <section id="video">
@@ -400,11 +397,10 @@ export default function App() {
             playsInline
             loop
             preload="metadata"
-            src="/media/main-video.mp4"
+            src="/media/recent-3.mp4"
             onPlay={() => {
               setMainPlaying(true)
               muteHero()
-              if (creditsVideoRef.current) creditsVideoRef.current.pause()
             }}
             onPause={() => setMainPlaying(false)}
             onTimeUpdate={(e) => {
@@ -435,20 +431,26 @@ export default function App() {
       <section id="credits" ref={creditsSectionRef}>
         <h2>End credits</h2>
         <div className="cw">
-          <video
-            ref={creditsVideoRef}
-            id="cv"
-            loop
-            playsInline
-            preload="auto"
-            src="/media/credits-video.mp4"
+          <iframe
+            src="https://player.cloudinary.com/embed/?cloud_name=mgxgyjwu&public_id=proposal"
+            width="640"
+            height="360"
+            style={{ height: 'auto', width: '100%', aspectRatio: '640 / 360', display: 'block', border: 0 }}
+            allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+            allowFullScreen
+            title="End credits video"
           />
-          <button id="snd" aria-label="Sound" onClick={handleCreditsSoundToggle}>
-            {creditsMuted ? '\u{1F507} Tap for sound' : '\u{1F50A} Sound on'}
-          </button>
         </div>
         <div className="cr" id="cr" ref={creditsRollBoxRef}>
-          <div className="roll">
+          <div
+            className="roll"
+            onAnimationEnd={(e) => {
+              if (e.animationName === 'roll') {
+                setGiftPhase('closed')
+                setCreditsFinished(true)
+              }
+            }}
+          >
             {CREDITS_LIST.map((item) => (
               <p key={item.role}>
                 <span>{item.role}</span>
@@ -462,6 +464,54 @@ export default function App() {
           Replay credits
         </button>
       </section>
+
+      {creditsFinished && (
+        <div
+          className={`gift-overlay${giftPhase === 'playing' ? ' is-playing' : ''}`}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Final gift"
+        >
+          <button
+            type="button"
+            className="gift-close"
+            onClick={handleCloseGiftOverlay}
+          >
+            &times; Close
+          </button>
+
+          {giftPhase !== 'playing' && (
+            <div className="gift-stage">
+              <h2 className="gift-title">Here&apos;s the final gift</h2>
+              <button
+                type="button"
+                className="gift-btn"
+                onClick={handleOpenGift}
+                aria-label="Tap the gift to open"
+              >
+                <div className={`gift-box${giftPhase === 'opening' ? ' opening' : ''}`}>
+                  <div className="gift-lid">
+                    <div className="gift-bow"></div>
+                  </div>
+                  <div className="gift-base"></div>
+                </div>
+                <span className="gift-hint">Tap to open</span>
+              </button>
+            </div>
+          )}
+
+          {giftPhase === 'playing' && (
+            <div className="post-credit-wrap">
+              <iframe
+                src="https://player.cloudinary.com/embed/?cloud_name=mgxgyjwu&public_id=post-credit"
+                allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+                allowFullScreen
+                title="Post-credit gift video"
+              />
+            </div>
+          )}
+        </div>
+      )}
     </>
   )
 }
